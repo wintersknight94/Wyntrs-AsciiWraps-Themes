@@ -1,7 +1,7 @@
 # Wyntrs-AsciiWraps-Themes  
 
 A collection of themes I've made for Asciilands Desktop  
-"A fine addition to my collection!" - General Grievous  
+"A fine addition to my collection!" - *General Grievous*  
 
 1) "Vintage Decay" == A sepia toned, dimly lit theme with added bloom, mild scanlines to give that oldschool feel, and is the one that i find most comfortable to use for long periods of time.
 
