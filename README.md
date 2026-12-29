@@ -1,4 +1,6 @@
 # Wyntrs-AsciiWraps-Themes  
+The download includes all themes in the collection, for your convenience, and they all go in the same place!  
+``` AppData/Roaming/Asciilands Desktop/themes ```  
 
 A collection of themes I've made for Asciilands Desktop  
 "A fine addition to my collection!" - *General Grievous*  
