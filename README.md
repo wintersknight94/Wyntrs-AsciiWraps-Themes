@@ -1,7 +1,7 @@
 # Wyntrs-AsciiWraps-Themes  
 The download includes all themes in the collection, for your convenience, and they all go in the same place!  
 
-INSTALLATION:  
+**INSTALLATION:**  
 Simply extract all files into  
 ``` AppData/Roaming/Asciilands Desktop/themes ```  
 And you're done! *(unless I've mess something up with my file structure)*  
