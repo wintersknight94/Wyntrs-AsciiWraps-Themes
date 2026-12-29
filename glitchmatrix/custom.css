@@ -1,0 +1,759 @@
+ html:root {
+  --arc-world-saturation: 0.78;
+  --arc-world-contrast: 1.16;
+  --arc-vignette: 0.88;
+  --arc-gold: #b7ffbe;
+  --arc-gold-glow: rgba(57, 255, 91, 0.58);
+  --arc-green: #39ff5b;
+  --arc-green-glow: rgba(30, 210, 67, 0.55);
+  --arc-cyan: #7dffa0;
+  --arc-cyan-glow: rgba(57, 255, 91, 0.48);
+  --arc-bloom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='2.4 0 0 0 -1.2  0 2.4 0 0 -1.2  0 0 2.4 0 -1.2  0 0 0 1 0'/%3E%3CfeColorMatrix type='matrix' values='1 -0.3 -0.3 0 0  -0.3 1 -0.3 0 0  -0.3 -0.3 1 0 0  0 0 0 1 0'/%3E%3CfeGaussianBlur stdDeviation='7' result='glow'/%3E%3CfeComponentTransfer in='glow' result='softGlow'%3E%3CfeFuncA type='linear' slope='0.35'/%3E%3C/feComponentTransfer%3E%3CfeBlend in='SourceGraphic' in2='softGlow' mode='screen'/%3E%3C/filter%3E%3C/svg%3E#b");
+}
+
+/* ==== Fonts =============================================================== */
+@font-face {
+  font-family: "PixelArial";
+  src: url("https://asciilands.io/play/modfonts/pixelarial.ttf") format("truetype");
+  font-display: swap;
+}
+
+html:root {
+  /* Labels, tabs and buttons: a pixel serif that stays easy to read. */
+  --g-pixel: "PixelArial", "Asciilands Pixel", "VT323", Consolas, monospace !important;
+  /* Display lettering: a pixel blackletter for titles only. */
+  --ui-font-display: "PixelArial", "Cinzel", serif !important;
+  --bl-font-display: "PixelArial", "Cinzel", serif !important;
+  --menu-font: "PixelArial", serif !important;
+}
+
+/* ==== The world =========================================================== */
+
+#browserlands_canvas {
+  /* Warm brass-and-copper toning for the world. */
+  filter: var(--arc-bloom) sepia(0.32) saturate(0.84) saturate(var(--arc-world-saturation)) contrast(var(--arc-world-contrast)) !important;
+}
+/* The game blurs the world while crossing regions (if you chose Blur). Keep that. */
+html.crossfade-blur body.quick-crossing #browserlands_canvas {
+  filter: blur(6px) sepia(0.32) saturate(0.84) saturate(var(--arc-world-saturation)) !important;
+}
+
+/* The landscape behind the title screen. */
+#title-scene {
+  filter: var(--arc-bloom) sepia(0.32) saturate(0.45) brightness(0.45) !important;
+}
+html body.entry-loading #title-scene {
+  filter: var(--arc-bloom) sepia(0.32) saturate(0.45) brightness(0.45) !important;
+}
+
+/* ==== Panels ============================================================== */
+/* The big menu: light spilling from the frame. */
+html body #game-menu.ui-game {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(80, 179, 215, 0.26), rgba(80, 174, 215, 0) 62%),
+    linear-gradient(180deg, rgba(18, 36, 47, 0.97), rgba(9, 21, 25, 0.975)) !important;
+  border-color: #cfae62 !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 217, 138, 0.16),
+    0 0 26px rgba(100, 201, 255, 0.5),
+    0 0 110px rgba(100, 211, 255, 0.25),
+    0 26px 90px rgba(0, 0, 0, 0.8),
+    inset 0 0 70px rgba(100, 198, 255, 0.1) !important;
+}
+/* Its corner glyphs. */
+html body #game-menu.ui-game::before,
+html body #game-menu.ui-game::after,
+html body #game-menu.ui-game > footer::before,
+html body #game-menu.ui-game > footer::after {
+  color: var(--arc-gold) !important;
+  text-shadow: 0 0 8px var(--arc-gold-glow), 0 0 22px var(--arc-gold-glow) !important;
+}
+
+/* Character creator and other dialogs. */
+#character-panel,
+dialog#account-signin-dialog,
+dialog#linked-accounts-dialog,
+dialog#guest-bring-dialog,
+dialog#beta-notice,
+#start-choice-dialog > *,
+.loading-card {
+  box-shadow:
+    0 0 0 1px rgba(255, 217, 138, 0.22),
+    0 0 26px rgba(100, 183, 255, 0.5),
+    0 0 100px rgba(100, 180, 255, 0.22),
+    0 24px 80px rgba(0, 0, 0, 0.75),
+    inset 0 0 60px rgba(100, 229, 255, 0.09) !important;
+}
+#character-panel {
+  background:
+    radial-gradient(110% 60% at 50% 0%, rgba(80, 183, 215, 0.24), rgba(80, 188, 215, 0) 60%),
+    linear-gradient(180deg, #12222f, #0a131b) !important;
+}
+#character-panel,
+#character-panel *,
+#entry-server-panel,
+#entry-server-panel * {
+  font-family: "PixelArial", sans-serif !important;
+}
+
+/* The HUD: every floating panel gets a rim light. */
+#zone-panel,
+#minimap-panel,
+#inventory-hotbar,
+#action-toast,
+#build-mode-dock,
+#resource-quick-panel,
+#field-guide-dock,
+#combat-status,
+#world-chat,
+#hud-root .hud-panel,
+#hud-root .hud-chat-panel,
+#game-menu-toggle,
+#first-steps-coach,
+#explore-controls,
+#waypoint-editor,
+#waypoint-menu,
+#entry-server-panel,
+.wild-update {
+  border-color: rgba(168, 232, 255, 0.5) !important;
+  box-shadow:
+    0 0 0 1px rgba(12, 33, 46, 0.9),
+    0 0 16px rgba(100, 208, 255, 0.45),
+    0 0 44px rgba(22, 72, 87, 0.16),
+    inset 0 0 26px rgba(100, 216, 255, 0.1) !important;
+}
+#action-toast {
+  border-color: rgba(255, 217, 138, 0.6) !important;
+  box-shadow:
+    0 0 0 1px rgba(12, 33, 46, 0.9),
+    0 0 18px var(--arc-gold-glow),
+    inset 0 0 24px rgba(255, 190, 90, 0.08) !important;
+}
+
+/* ==== Lettering =========================================================== */
+
+/* Titles in the display face, lit from within. */
+#game-menu-title,
+#creator-title,
+#zone-title,
+#beta-notice-title,
+#account-signin-title,
+#linked-accounts-title,
+#guest-bring-title,
+#field-guide-title,
+.loading-card h1 {
+  font-family: "PixelArial", "Cinzel", serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  color: #ffe9b8 !important;
+  text-shadow: 0 0 6px var(--arc-gold-glow), 0 0 22px rgba(255, 160, 60, 0.3) !important;
+}
+#creator-title { font-size: 26px !important; text-transform: none !important; }
+/* The zone name sits in a narrow panel: small enough that long names fit. */
+#zone-title { font-size: 24px !important; line-height: 1.2 !important; letter-spacing: 0.01em !important; }
+.loading-card h1 { 
+  font-family: "PixelArial", serif !important;
+  font-size: 42px !important;
+}
+
+/* Ingame Chat. */
+#hud-chat-panel,
+.speaker {
+  font-family: "PixelArial", serif !important;
+  font-size: 19px !important;
+  letter-spacing: 0.04em !important;
+}
+#hud-chat-panel,
+.message {
+  font-family: "PixelArial", serif !important;
+  font-size: 14px !important;
+  letter-spacing: 0.07em !important;
+}
+
+/* Section headings and gold labels. */
+#game-menu .group-title,
+#game-menu h3,
+#game-menu h4,
+.title-label,
+.creator-header small,
+#character-panel label,
+.ui-kicker,
+#minimap-title {
+  font-family: "PixelArial", serif !important;
+  font-size: 24px !important;
+  text-shadow: 0 0 7px var(--arc-gold-glow), 0 0 18px rgba(255, 160, 60, 0.22) !important;
+}
+#game-menu button {
+  font: 400 24px/1.2 "PixelArial", "Cinzel", serif !important;
+  letter-spacing: 0.03em !important;
+  color: var(--arc-gold) !important;
+}
+
+/* The tab you are on. */
+#game-menu-nav button.is-active span,
+#game-menu [role="tab"][aria-selected="true"] {
+  color: #ffe9b8 !important;
+  text-shadow: 0 0 6px var(--arc-gold-glow), 0 0 18px var(--arc-gold-glow) !important;
+}
+#game-menu-nav button.is-active svg {
+  filter: drop-shadow(0 0 5px var(--arc-gold-glow)) drop-shadow(0 0 12px rgba(255, 160, 60, 0.35)) !important;
+}
+#game-menu-nav button:not(.is-active):hover svg {
+  filter: drop-shadow(0 0 6px var(--arc-gold-glow)) !important;
+}
+
+/* Title screen lettering. */
+.title-tagline {
+  font: 400 42px/1.2 "PixelArial", "Cinzel", serif !important;
+  color: #d9cffb !important;
+  text-shadow: 0 0 10px rgba(100, 206, 255, 0.7), 0 0 30px rgba(100, 201, 255, 0.35) !important;
+}
+.wild-update strong {
+  font: 400 42px/1.2 "PixelArial", "Cinzel", serif !important;
+  text-shadow: 0 0 8px var(--arc-gold-glow) !important;
+}
+.title-wordmark img {
+  filter: drop-shadow(0 0 14px rgba(255, 196, 96, 0.4)) drop-shadow(0 0 60px rgba(100, 206, 255, 0.55)) !important;
+}
+
+
+/* ==== Buttons and controls ================================================ */
+#game-menu button,
+#entry-panel button,
+#character-panel button,
+#ui-action-bar button,
+#build-mode-dock button,
+#zone-panel button,
+#minimap-zoom button,
+dialog button {
+  font: 400 20px/1 "Pixel Arial", "Cinzel", serif !important;
+  transition: box-shadow 0.16s ease, text-shadow 0.16s ease, filter 0.16s ease !important;
+}
+#game-menu button:hover,
+#entry-panel button:hover,
+#character-panel button:hover,
+#ui-action-bar button:hover,
+#build-mode-dock button:hover,
+#zone-panel button:hover,
+#minimap-zoom button:hover,
+dialog button:hover {
+  box-shadow: 0 0 0 1px rgba(168, 236, 255, 0.65), 0 0 16px var(--arc-cyan-glow), 0 0 34px rgba(100, 188, 255, 0.22) !important;
+  text-shadow: 0 0 8px rgba(180, 219, 255, 0.8) !important;
+}
+/* Whatever is switched on or picked glows gold. */
+#game-menu button[aria-pressed="true"],
+#game-menu button[aria-checked="true"],
+#game-menu .ui-seg button[aria-checked="true"],
+#character-panel button[aria-selected="true"],
+#character-panel button[aria-pressed="true"],
+#ui-action-bar button[aria-pressed="true"],
+#entry-realm-picker button[aria-pressed="true"],
+#entry-realm-picker button[aria-checked="true"],
+#entry-realm-picker button.is-selected,
+.character-card[aria-pressed="true"],
+.character-card.is-selected,
+.hotbar-slot.is-active,
+.hotbar-slot.active,
+.hotbar-slot.selected,
+.hotbar-slot[aria-pressed="true"],
+.hotbar-slot[aria-selected="true"] {
+  box-shadow: 0 0 0 1px rgba(255, 217, 138, 0.7), 0 0 14px var(--arc-gold-glow), inset 0 0 14px rgba(255, 190, 90, 0.14) !important;
+}
+
+/* The big gold button on the title screen. */
+#entry-connect.primary {
+  font-family: "Pixel Arial", "Cinzel", serif !important;
+  font-size: 42px !important;
+  letter-spacing: 0.06em !important;
+  color: #2a1c05 !important;
+  background: linear-gradient(180deg, #fff0c4 0%, #f6cf78 38%, #e0a046 100%) !important;
+  border-color: #fff3cf !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 243, 207, 0.6),
+    0 0 22px rgba(255, 190, 90, 0.7),
+    0 0 80px rgba(255, 150, 50, 0.38),
+    inset 0 0 18px rgba(255, 255, 255, 0.35) !important;
+}
+#entry-connect.primary:hover {
+  filter: brightness(1.08) !important;
+  box-shadow:
+    0 0 0 1px #fff3cf,
+    0 0 30px rgba(255, 200, 110, 0.95),
+    0 0 110px rgba(255, 150, 50, 0.5),
+    inset 0 0 22px rgba(255, 255, 255, 0.45) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Sliders, switches, text boxes. */
+#game-menu input[type="range"] {
+  filter: drop-shadow(0 0 5px var(--arc-gold-glow)) !important;
+}
+#game-menu input[type="checkbox"]:checked,
+#game-menu [role="switch"][aria-checked="true"] {
+  box-shadow: 0 0 12px var(--arc-cyan-glow), 0 0 2px var(--arc-cyan) !important;
+}
+#game-menu input:focus-visible,
+#game-menu select:focus-visible,
+#game-menu textarea:focus-visible,
+#character-panel input:focus-visible,
+#character-panel select:focus-visible {
+  outline: 1px solid var(--arc-cyan) !important;
+  box-shadow: 0 0 0 1px rgba(134, 236, 255, 0.35), 0 0 16px var(--arc-cyan-glow) !important;
+}
+#character-panel input,
+#character-panel select {
+  border-color: rgba(139, 245, 255, 0.4) !important;
+}
+
+/* Hotbar slots hold a little light of their own. */
+#inventory-hotbar .hotbar-slot {
+  box-shadow: inset 0 0 12px rgba(221, 216, 199, 0.22) !important;
+}
+#inventory-hotbar .hotbar-slot:hover {
+  box-shadow: 0 0 12px var(--arc-gold-glow), inset 0 0 12px rgba(100, 221, 255, 0.3) !important;
+}
+
+/* Action bar buttons at the edge of the world view. */
+#ui-action-bar button {
+  border-color: rgba(168, 236, 255, 0.55) !important;
+  background: linear-gradient(180deg, #224c57 0%, #122c33 100%) !important;
+  color: #e9fbff !important;
+  box-shadow: 0 0 12px rgba(100, 203, 255, 0.35) !important;
+}
+
+/* Selected character card and server on the title screen. */
+.character-card {
+  box-shadow: 0 0 18px rgba(255, 190, 90, 0.28), inset 0 0 22px rgba(255, 190, 90, 0.08) !important;
+}
+
+/* Scrollbars and text selection. */
+#game-menu ::-webkit-scrollbar-thumb,
+#character-panel ::-webkit-scrollbar-thumb,
+#world-chat ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6cbdf0, #379989) !important;
+  box-shadow: 0 0 8px var(--arc-gold-glow) !important;
+}
+::selection {
+  background: rgba(139, 228, 255, 0.5) !important;
+  color: #fff !important;
+}
+
+
+/* ==== A slow breath of light ============================================== */
+@keyframes arc-breathe {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.09); }
+}
+@keyframes arc-wordmark {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 196, 96, 0.4)) drop-shadow(0 0 60px rgba(100, 245, 255, 0.55)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 196, 96, 0.55)) drop-shadow(0 0 80px rgba(100, 211, 255, 0.75)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #entry-connect.primary:not(:hover) { animation: arc-breathe 3.4s ease-in-out infinite; }
+}
+
+/* ==== Steampunk palette =================================================== */
+html:root {
+  --arc-world-saturation: 0.58;
+  --arc-world-contrast: 1.16;
+  --arc-vignette: 1;
+  --arc-gold: #e2ad58;
+  --arc-gold-glow: rgba(209, 137, 48, 0.55);
+  --arc-violet: #a78bff;
+  --arc-violet-glow: rgba(132, 100, 255, 0.55);
+  --arc-green: #77916a;
+  --arc-green-glow: rgba(92, 116, 67, 0.5);
+  --arc-cyan: #b9824b;
+  --arc-cyan-glow: rgba(191, 119, 53, 0.45);
+}
+
+html body #game-menu.ui-game {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(166, 105, 50, 0.23), rgba(166, 105, 50, 0) 62%),
+    linear-gradient(180deg, rgba(43, 31, 22, 0.98), rgba(19, 16, 13, 0.98)) !important;
+  border-color: #9c7139 !important;
+  box-shadow: 0 0 0 1px rgba(226, 173, 88, 0.18), 0 0 26px rgba(174, 106, 48, 0.38),
+    0 0 90px rgba(124, 72, 34, 0.2), 0 26px 90px rgba(0, 0, 0, 0.82),
+    inset 0 0 70px rgba(169, 105, 51, 0.09) !important;
+}
+#character-panel {
+  background: radial-gradient(110% 60% at 50% 0%, rgba(158, 101, 51, 0.2), transparent 60%),
+    linear-gradient(180deg, #30251b, #171411) !important;
+}
+#character-panel, dialog#account-signin-dialog, dialog#linked-accounts-dialog,
+dialog#guest-bring-dialog, dialog#beta-notice, #start-choice-dialog > *, .loading-card {
+  box-shadow: 0 0 0 1px rgba(201, 151, 77, 0.24), 0 0 26px rgba(153, 94, 44, 0.38),
+    0 0 90px rgba(113, 70, 35, 0.2), 0 24px 80px rgba(0, 0, 0, 0.78),
+    inset 0 0 50px rgba(155, 102, 52, 0.08) !important;
+}
+#zone-panel, #minimap-panel, #inventory-hotbar, #action-toast, #build-mode-dock,
+#resource-quick-panel, #field-guide-dock, #combat-status, #world-chat,
+#hud-root .hud-panel, #hud-root .hud-chat-panel, #game-menu-toggle,
+#first-steps-coach, #explore-controls, #waypoint-editor, #waypoint-menu,
+#entry-server-panel, .wild-update {
+  border-color: rgba(179, 132, 75, 0.58) !important;
+  box-shadow: 0 0 0 1px rgba(28, 22, 16, 0.9), 0 0 16px rgba(165, 103, 47, 0.35),
+    0 0 40px rgba(84, 55, 30, 0.2), inset 0 0 24px rgba(156, 100, 48, 0.09) !important;
+}
+.title-tagline { color: #d7bd91 !important; text-shadow: 0 0 10px rgba(185, 125, 58, 0.58), 0 0 30px rgba(120, 76, 35, 0.35) !important; }
+#game-menu button:hover, #entry-panel button:hover, #character-panel button:hover,
+#ui-action-bar button:hover, #build-mode-dock button:hover, #zone-panel button:hover,
+#minimap-zoom button:hover, dialog button:hover {
+  box-shadow: 0 0 0 1px rgba(216, 167, 95, 0.65), 0 0 16px var(--arc-cyan-glow),
+    0 0 34px rgba(146, 87, 38, 0.24) !important;
+  text-shadow: 0 0 8px rgba(238, 195, 128, 0.72) !important;
+}
+#game-menu input[type="checkbox"]:checked, #game-menu [role="switch"][aria-checked="true"] {
+  box-shadow: 0 0 12px var(--arc-cyan-glow), 0 0 2px var(--arc-cyan) !important;
+}
+#game-menu input:focus-visible, #game-menu select:focus-visible, #game-menu textarea:focus-visible,
+#character-panel input:focus-visible, #character-panel select:focus-visible {
+  outline-color: var(--arc-cyan) !important;
+  box-shadow: 0 0 0 1px rgba(191, 119, 53, 0.35), 0 0 16px var(--arc-cyan-glow) !important;
+}
+#character-panel input, #character-panel select { border-color: rgba(184, 132, 73, 0.55) !important; }
+#ui-action-bar button {
+  border-color: rgba(179, 132, 75, 0.65) !important;
+  background: linear-gradient(180deg, #57402a 0%, #302319 100%) !important;
+  color: #f0dfc2 !important;
+  box-shadow: 0 0 12px rgba(165, 103, 47, 0.32) !important;
+}
+#game-menu ::-webkit-scrollbar-thumb, #character-panel ::-webkit-scrollbar-thumb,
+#world-chat ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #bd8a4c, #6d7045) !important; }
+::selection { background: rgba(176, 120, 57, 0.55) !important; color: #fff3dc !important; }
+
+
+/* ===== Scanlines & Glitchiness ===== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+  pointer-events: none;
+  opacity: 0.14;
+  background:
+    repeating-linear-gradient(to right, rgba(255, 188, 120, 0.48) 0 2px, transparent 2px 32px),
+    repeating-linear-gradient(to bottom, rgba(255, 188, 120, 0.48) 0 2px, transparent 2px 32px);
+  mix-blend-mode: screen;
+  animation: grid-flicker 4s steps(1, end) infinite;
+}
+
+@keyframes grid-flicker {
+  0%, 7%, 11%, 18%, 24%, 31%, 43%, 49%, 62%, 68%, 77%, 84%, 100% { opacity: 0.14; }
+  8%, 10%, 19%, 23%, 44%, 48%, 63%, 67%, 78%, 83% { opacity: 0.06; }
+  9%, 32%, 69%, 76% { opacity: 0.21; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, .16) 0,
+      rgba(0, 0, 0, .16) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(170, 230, 255, .035) 2px,
+      rgba(170, 230, 255, .035) 3px,
+      transparent 3px,
+      transparent 5px
+    );
+  box-shadow:
+    inset 0 0 72px rgba(0, 0, 0, .24),
+    inset 0 0 12px rgba(100, 220, 255, .08);
+}
+
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(90, 220, 255, .42) 2px 3px),
+    repeating-linear-gradient(90deg, transparent 0 47px, rgba(255, 255, 255, .14) 47px 49px),
+    repeating-linear-gradient(0deg, transparent 0 71px, rgba(255, 0, 80, .24) 71px 74px),
+    linear-gradient(90deg, rgba(255, 0, 80, .4), transparent 35%, rgba(0, 180, 255, .4));
+  mix-blend-mode: screen;
+  animation: screen-glitch-flash 24s steps(1, end) infinite;
+}
+
+@keyframes screen-glitch-flash {
+  0%, 18%, 21%, 39%, 42%, 63%, 66%, 82%, 85%, 100% { opacity: 0; transform: translateX(0); clip-path: inset(0); }
+  19% { opacity: .82; transform: translateX(-14px); clip-path: inset(8% 0 76%); }
+  20% { opacity: .6; transform: translateX(11px); clip-path: inset(46% 0 39%); }
+  40% { opacity: .72; transform: translateX(12px); clip-path: inset(23% 0 62%); }
+  41% { opacity: .52; transform: translateX(-13px); clip-path: inset(68% 0 18%); }
+  64% { opacity: .8; transform: translateX(-12px); clip-path: inset(12% 0 70%); }
+  65% { opacity: .58; transform: translateX(14px); clip-path: inset(55% 0 31%); }
+  83% { opacity: .7; transform: translateX(13px); clip-path: inset(77% 0 7%); }
+  84% { opacity: .54; transform: translateX(-10px); clip-path: inset(34% 0 49%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::after { animation: none; }
+}
+
+/* Brief, occasional chromatic text glitches; text content and layout stay intact. */
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, .message, .speaker, [role="tab"]) {
+  animation: text-scramble-flash 24s steps(1, end) infinite;
+}
+
+@keyframes text-scramble-flash {
+  0%, 17%, 19%, 47%, 49%, 76%, 78%, 100% {
+    filter: none;
+    text-shadow: inherit;
+    letter-spacing: inherit;
+  }
+  18%, 48%, 77% {
+    filter: blur(.35px);
+    text-shadow: -1px 0 rgba(255, 70, 90, .75), 1px 0 rgba(90, 220, 255, .75);
+    letter-spacing: .08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, .message, .speaker, [role="tab"]) {
+    animation: none;
+  }
+}
+
+/* Keep the world vivid while shifting the overall cast toward green. */
+#browserlands_canvas {
+  filter: var(--arc-bloom) saturate(var(--arc-world-saturation)) contrast(var(--arc-world-contrast)) !important;
+}
+html.crossfade-blur body.quick-crossing #browserlands_canvas {
+  filter: blur(6px) saturate(var(--arc-world-saturation)) contrast(var(--arc-world-contrast)) !important;
+}
+#title-scene,
+html body.entry-loading #title-scene {
+  filter: var(--arc-bloom) saturate(0.55) brightness(0.42) !important;
+}
+
+html body #game-menu.ui-game {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(35, 255, 82, 0.16), transparent 62%),
+    linear-gradient(180deg, rgba(5, 25, 12, 0.98), rgba(2, 10, 5, 0.99)) !important;
+  border-color: #1b9d3b !important;
+  box-shadow: 0 0 0 1px rgba(57, 255, 91, 0.2), 0 0 26px rgba(30, 210, 67, 0.38),
+    0 0 90px rgba(18, 110, 42, 0.23), 0 26px 90px rgba(0, 0, 0, 0.82),
+    inset 0 0 70px rgba(30, 210, 67, 0.08) !important;
+}
+#character-panel {
+  background: radial-gradient(110% 60% at 50% 0%, rgba(35, 255, 82, 0.12), transparent 60%),
+    linear-gradient(180deg, #0b2110, #041008) !important;
+}
+#character-panel, dialog#account-signin-dialog, dialog#linked-accounts-dialog,
+dialog#guest-bring-dialog, dialog#beta-notice, #start-choice-dialog > *, .loading-card {
+  border-color: rgba(57, 255, 91, 0.55) !important;
+  box-shadow: 0 0 0 1px rgba(3, 18, 6, 0.9), 0 0 24px rgba(30, 210, 67, 0.32),
+    inset 0 0 40px rgba(30, 210, 67, 0.07) !important;
+}
+#zone-panel, #minimap-panel, #inventory-hotbar, #action-toast, #build-mode-dock,
+#resource-quick-panel, #field-guide-dock, #combat-status, #world-chat,
+#hud-root .hud-panel, #hud-root .hud-chat-panel, #game-menu-toggle,
+#first-steps-coach, #explore-controls, #waypoint-editor, #waypoint-menu,
+#entry-server-panel, .wild-update {
+  border-color: rgba(57, 255, 91, 0.5) !important;
+  box-shadow: 0 0 0 1px rgba(2, 14, 5, 0.92), 0 0 16px rgba(30, 210, 67, 0.32),
+    inset 0 0 24px rgba(30, 210, 67, 0.07) !important;
+}
+#game-menu-title, #creator-title, #zone-title, #beta-notice-title,
+#account-signin-title, #linked-accounts-title, #guest-bring-title,
+#field-guide-title, .loading-card h1,
+#game-menu .group-title, #game-menu h3, #game-menu h4, .title-label,
+.creator-header small, #character-panel label, .ui-kicker, #minimap-title,
+#game-menu-nav button.is-active span,
+#game-menu [role="tab"][aria-selected="true"] {
+  color: #b7ffbe !important;
+  text-shadow: 0 0 7px var(--arc-green-glow), 0 0 18px rgba(57, 255, 91, 0.3) !important;
+}
+#entry-connect.primary {
+  color: #031006 !important;
+  background: linear-gradient(180deg, #b7ffbe, #39d957 55%, #16852f) !important;
+  border-color: #b7ffbe !important;
+  box-shadow: 0 0 0 1px rgba(57, 255, 91, 0.55), 0 0 24px rgba(57, 255, 91, 0.6),
+    0 0 70px rgba(30, 210, 67, 0.3) !important;
+}
+#game-menu button:hover, #entry-panel button:hover, #character-panel button:hover,
+#ui-action-bar button:hover, #build-mode-dock button:hover, #zone-panel button:hover,
+#minimap-zoom button:hover, dialog button:hover {
+  box-shadow: 0 0 0 1px rgba(57, 255, 91, 0.65), 0 0 16px var(--arc-green-glow),
+    0 0 34px rgba(30, 210, 67, 0.24) !important;
+  text-shadow: 0 0 8px rgba(183, 255, 190, 0.72) !important;
+}
+#ui-action-bar button {
+  border-color: rgba(57, 255, 91, 0.6) !important;
+  background: linear-gradient(180deg, #12371b, #07190b) !important;
+  color: #d7ffda !important;
+}
+#game-menu ::-webkit-scrollbar-thumb, #character-panel ::-webkit-scrollbar-thumb,
+#world-chat ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #39ff5b, #126b2a) !important;
+}
+::selection { background: rgba(57, 255, 91, 0.45) !important; color: #eaffec !important; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, .message, .speaker, [role="tab"]) {
+  text-shadow: 0 0 5px rgba(57, 255, 91, 0.18);
+}
+
+/* Keep character and server-entry copy inside narrow panels. */
+#character-panel *,
+#entry-server-panel * {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+}
+#character-panel :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, legend, output),
+#entry-server-panel :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, legend, output) {
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  white-space: normal !important;
+}
+#character-panel button,
+#entry-server-panel button {
+  max-width: 100% !important;
+  padding-inline: 0.5em !important;
+  font-size: clamp(12px, 3.5vw, 16px) !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+#character-panel label,
+#entry-server-panel label {
+  font-size: clamp(13px, 3.8vw, 18px) !important;
+  line-height: 1.25 !important;
+}
+
+/* Use PixelArial throughout the server entry and selection screens. */
+#entry-panel,
+#entry-panel *,
+#entry-server-panel,
+#entry-server-panel *,
+#character-panel,
+#character-panel *,
+#entry-connect.primary {
+  font-family: "PixelArial", sans-serif !important;
+}
+
+/* Keep HUD and inventory text within the boxes that contain it. */
+#hud-root *,
+#zone-panel *,
+#minimap-panel *,
+#inventory-hotbar *,
+#action-toast *,
+#build-mode-dock *,
+#resource-quick-panel *,
+#field-guide-dock *,
+#combat-status *,
+#world-chat *,
+#ui-action-bar *,
+#game-menu button,
+#game-menu button * {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+}
+#hud-root :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#zone-panel :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#minimap-panel :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#inventory-hotbar :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#action-toast :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#build-mode-dock :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#resource-quick-panel :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#field-guide-dock :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#combat-status :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#world-chat :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#ui-action-bar :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, output, button),
+#game-menu button,
+#game-menu button * {
+  font-size: clamp(10px, 0.8em, 13px) !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.2 !important;
+}
+#inventory-hotbar button,
+#ui-action-bar button,
+#build-mode-dock button,
+#zone-panel button,
+#minimap-panel button {
+  padding-inline: 0.35em !important;
+}
+
+#game-menu,
+#game-menu *,
+#inventory-hotbar,
+#inventory-hotbar * {
+  font-family: "PixelArial", sans-serif !important;
+}
+
+#hud-root :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#zone-panel :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#minimap-panel :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#inventory-hotbar :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#action-toast :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#build-mode-dock :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#resource-quick-panel :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#field-guide-dock :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#combat-status :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#world-chat :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote),
+#ui-action-bar :is(input, textarea, select, option, code, pre, em, b, i, abbr, time, td, th, dt, dd, figcaption, blockquote) {
+  box-sizing: border-box !important;
+  font-size: clamp(10px, 0.8em, 13px) !important;
+  max-inline-size: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.2 !important;
+}
+
+* {
+  text-shadow: 0 0 2px currentColor !important;
+}
+
+/* Brief Wingdings/Webdings flicker every 12 seconds. */
+html:root {
+  --occasional-font: "PixelArial", sans-serif;
+}
+
+@keyframes occasional-webdings {
+  0%, 90% { --occasional-font: "PixelArial", sans-serif; }
+  91%, 95% { --occasional-font: Wingdings, sans-serif; }
+  96%, 100% { --occasional-font: Webdings, sans-serif; }
+}
+
+*:not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle):not(#___wingdings_cycle) {
+  font-family: var(--occasional-font) !important;
+}
+
+/* Vary duration and phase so the Wingdings/Webdings swaps aren't synchronized. */
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 1)  { animation: occasional-webdings 9.7s infinite -1.3s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 2)  { animation: occasional-webdings 11.2s infinite -4.8s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 3)  { animation: occasional-webdings 13.6s infinite -8.1s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 4)  { animation: occasional-webdings 10.4s infinite -2.7s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 5)  { animation: occasional-webdings 15.1s infinite -10.6s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 6)  { animation: occasional-webdings 12.3s infinite -5.2s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 7)  { animation: occasional-webdings 16.8s infinite -3.9s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 8)  { animation: occasional-webdings 9.2s infinite -6.4s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 9)  { animation: occasional-webdings 14.4s infinite -1.9s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 10) { animation: occasional-webdings 11.7s infinite -9.3s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n + 11) { animation: occasional-webdings 17.3s infinite -12.8s; }
+body :is(p, span, a, label, h1, h2, h3, h4, li, strong, small, button, [role="tab"]):nth-child(12n)      { animation: occasional-webdings 13.1s infinite -7.6s; }
+
+
+
+  
