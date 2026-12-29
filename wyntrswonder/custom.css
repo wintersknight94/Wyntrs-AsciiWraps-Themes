@@ -1,0 +1,269 @@
+/* STARDUST: A theme for Asciilands Desktop */
+
+/* ==== Fonts =============================================================== */
+@font-face {
+  font-family: "EnchantedSword";
+  src: url("https://asciilands.io/play/modfonts/enchantedsword.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Scriptorium";
+  src: url("https://asciilands.io/play/modfonts/scriptorium.ttf");
+  font-display: swap;
+}
+html:root { 
+  /* Labels, tabs and buttons: a pixel serif that stays easy to read. */
+  --g-pixel: "Scriptorium", "Asciilands Pixel", "VT323", Consolas, monospace !important;
+  /* Display lettering: a pixel blackletter for titles only. */
+  --ui-font-display: "Scriptorium", "Cinzel", serif !important;
+  --bl-font-display: "EnchantedSword", "Cinzel", serif !important;
+  --menu-font: "EnchantedSword", serif !important;
+  --ui-line: rgba(139, 190, 220, 0.5);
+  --ui-line-strong: rgba(210, 232, 247, 0.78);
+  --arc-gold-glow: rgba(142, 205, 244, 0.75);
+
+  /* Not sure if these actually does anything. */
+  --hud-font-display: "EnchantedSword", serif !important;
+  --ui-font-ui: "Scriptorium", "Cinzel", serif !important;
+}
+
+#zone-title { 
+  font-size: 24px !important; 
+  line-height: 1.2 !important; 
+  letter-spacing: 0.01em !important;
+}
+.loading-card h1 { 
+  font-family: "EnchantedSword", serif !important;
+  font-size: 42px !important; 
+}
+.meta { 
+  font-family: "EnchantedSword", serif !important;
+  font-size:16px !important; 
+}
+
+#inventory-list
+.inv-card-label {
+  font-family: "EnchantedSword", serif !important;
+  font-size: 43px !important; 
+}
+
+/* ====== Ingame Chat. ============================================================= */
+#hud-chat-panel,
+.speaker {
+  font-family: "Scriptorium", serif !important;
+  font-size: 19px !important;
+  letter-spacing: 0.04em !important;
+}
+.message {
+  font-family: "Scriptorium", serif !important;
+  font-size: 16px !important;
+  letter-spacing: 0.07em !important;
+}
+.hud-chat-input {
+  font-family: "Scriptorium", serif !important;
+  font-size: 16px !important;
+  letter-spacing: 0.07em !important;
+}
+
+/* ==== SFX ================================================================ */
+html:root {
+  /* World glow. Pick one line for --arc-bloom:
+       var(--arc-bloom-soft)    gentle halo on bright things (default)
+       var(--arc-bloom-strong)  dreamlike, heavier on the graphics card
+       brightness(1)            off                                        */
+  --arc-bloom: var(--arc-bloom-soft);
+
+  /* Extra colour in the world. 1 = the game's own colours. */
+  --arc-world-saturation: 0.72;
+  --arc-world-contrast: 1.18;
+
+  /* Dark edges around the screen. 0 = none, 1 = heavy. */
+  --arc-vignette: 1;
+}
+
+/* ==== The world =========================================================== */
+html:root {
+  /* Bloom: bright, coloured pixels are picked out, blurred, and laid back over
+     the picture. Lava, magic and lamps glow; plain snow and sand glow less. */
+  --arc-bloom-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='2.4 0 0 0 -1.2  0 2.4 0 0 -1.2  0 0 2.4 0 -1.2  0 0 0 1 0'/%3E%3CfeColorMatrix type='matrix' values='1 -0.3 -0.3 0 0  -0.3 1 -0.3 0 0  -0.3 -0.3 1 0 0  0 0 0 1 0'/%3E%3CfeGaussianBlur stdDeviation='3' result='glow'/%3E%3CfeColorMatrix in='glow' type='matrix' values='0.8 0 0 0 0  0 0.95 0 0 0.02  0 0 1.2 0 0.08  0 0 0 1 0' result='coldglow'/%3E%3CfeBlend in='SourceGraphic' in2='coldglow' mode='screen'/%3E%3C/filter%3E%3C/svg%3E#b");
+  --arc-bloom-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='2.2 0 0 0 -0.9  0 2.2 0 0 -0.9  0 0 2.2 0 -0.9  0 0 0 1 0'/%3E%3CfeColorMatrix type='matrix' values='1.1 -0.25 -0.25 0 0  -0.25 1.1 -0.25 0 0  -0.25 -0.25 1.1 0 0  0 0 0 1 0' result='hi'/%3E%3CfeGaussianBlur in='hi' stdDeviation='2' result='g1'/%3E%3CfeGaussianBlur in='hi' stdDeviation='10' result='g2'/%3E%3CfeBlend in='g1' in2='g2' mode='screen' result='glow'/%3E%3CfeColorMatrix in='glow' type='matrix' values='0.8 0 0 0 0  0 0.95 0 0 0.02  0 0 1.2 0 0.08  0 0 0 1 0' result='coldglow'/%3E%3CfeBlend in='SourceGraphic' in2='coldglow' mode='screen'/%3E%3C/filter%3E%3C/svg%3E#b");
+}
+
+#browserlands_canvas {
+  filter: var(--arc-bloom) saturate(var(--arc-world-saturation)) contrast(var(--arc-world-contrast)) !important;
+}
+/* The game blurs the world while crossing regions (if you chose Blur). Keep that. */
+html.crossfade-blur body.quick-crossing #browserlands_canvas {
+  filter: blur(6px) saturate(var(--arc-world-saturation)) !important;
+}
+
+/* The landscape behind the title screen. */
+#title-scene {
+  filter: var(--arc-bloom) saturate(0.5) brightness(0.5) !important;
+}
+html body.entry-loading #title-scene {
+  filter: var(--arc-bloom) saturate(0.25) brightness(0.25) !important;
+}
+
+
+/* ====================== TITLE SCREEN =================================================================== */
+/* The big Play button on the title screen. */
+#entry-connect.primary {
+  font-size: 42px !important;
+  letter-spacing: 0.06em !important;
+  color: #102638 !important;
+  background: linear-gradient(180deg, #f3fbff 0%, #a9d8ee 38%, #527e9b 100%) !important;
+  border-color: #e8f7ff !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+  box-shadow:
+    0 0 0 1px rgba(232, 247, 255, 0.7),
+    0 0 22px rgba(139, 211, 245, 0.72),
+    0 0 80px rgba(114, 175, 220, 0.42),
+    inset 0 0 18px rgba(255, 255, 255, 0.35) !important;
+}
+#entry-connect.primary:hover {
+  filter: brightness(1.08) !important;
+  box-shadow:
+    0 0 0 1px #e8f7ff,
+    0 0 30px rgba(171, 228, 255, 0.95),
+    0 0 110px rgba(114, 175, 220, 0.58),
+    inset 0 0 22px rgba(255, 255, 255, 0.45) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+/* ===== Title screen lettering. ===== */
+.title-tagline {
+  font: 400 36px/1.2 "EnchantedSword", "Cinzel", serif !important;
+  color: #d9f0ff !important;
+  text-shadow: 0 0 10px rgba(145, 218, 255, 0.78), 0 0 30px rgba(125, 196, 241, 0.48) !important;
+}
+.wild-update strong {
+  font: 400 42px/1.2 "EnchantedSword", "Cinzel", serif !important;
+  text-shadow: 0 0 8px var(--arc-gold-glow) !important;
+}
+.title-wordmark img {
+  filter: drop-shadow(0 0 14px rgba(190, 229, 255, 0.5)) drop-shadow(0 0 60px rgba(100, 190, 245, 0.6)) !important;
+}
+
+/* ==== A slow breath of light ============================================== */
+@keyframes arc-breathe {
+  0%, 100% { filter: brightness(0.9); }
+  50% { filter: brightness(1.09); }
+}
+@keyframes arc-wordmark {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(190, 229, 255, 0.5)) drop-shadow(0 0 60px rgba(100, 190, 245, 0.6)); }
+  50% { filter: drop-shadow(0 0 20px rgba(218, 242, 255, 0.68)) drop-shadow(0 0 80px rgba(125, 205, 255, 0.82)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #entry-connect.primary:not(:hover) { animation: arc-breathe 3.4s ease-in-out infinite; }
+}
+
+/* ============ SFX ================================================= */
+
+/* A light frost across the whole interface without blocking interaction. */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(196, 238, 255, 0.18), transparent 42%),
+    radial-gradient(ellipse at 100% 100%, rgba(157, 221, 255, 0.16), transparent 45%),
+    linear-gradient(135deg, rgba(210, 242, 255, 0.07), transparent 48%, rgba(177, 225, 255, 0.08));
+  -webkit-backdrop-filter: blur(0.4px) saturate(0.88) brightness(1.04);
+  backdrop-filter: blur(0.4px) saturate(0.88) brightness(1.04);
+  mix-blend-mode: screen;
+}
+
+
+/* ===== Glowing Text ===== */
+html:root,
+html:root *,
+html:root *::before,
+html:root *::after {
+  text-shadow: 0 0 3px color-mix(in srgb, currentColor 55%, transparent), 0 0 10px color-mix(in srgb, currentColor 30%, transparent) !important;
+}
+
+/* ===== Snowflake Cursor ===== */
+html:root,
+html:root * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%23102b42' d='M14 1h4v11h-4zM14 20h4v11h-4zM1 14h11v4H1zM20 14h11v4h-4zM5 5h4v4H5zM23 5h4v4h-4zM5 23h4v4H5zM23 23h4v4h-4zM9 8h4v4H9zM19 8h4v4h-4zM8 19h4v4H8zM20 19h4v4h-4z'/%3E%3Cpath fill='%238ceaff' d='M15 2h2v10h-2zM15 20h2v10h-2zM2 15h10v2H2zM20 15h10v2h-2zM6 6h2v2H6zM24 6h2v2h-2zM6 24h2v2H6zM24 24h2v2h-2zM10 9h3v3h-3zM19 9h3v3h-3zM9 20h3v3H9zM20 20h3v3h-3z'/%3E%3C/svg%3E") 16 16, auto !important;
+}
+html:root:active,
+html:root *:active {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cg%3E%3CanimateTransform attributeName='transform' type='rotate' values='0 16 16;-360 16 16' dur='3s' repeatCount='indefinite'/%3E%3Cpath fill='%23102b42' d='M14 1h4v11h-4zM14 20h4v11h-4zM1 14h11v4H1zM20 14h11v4h-4zM5 5h4v4H5zM23 5h4v4h-4zM5 23h4v4H5zM23 23h4v4h-4zM9 8h4v4H9zM19 8h4v4h-4zM8 19h4v4H8zM20 19h4v4h-4z'/%3E%3Cpath fill='%238ceaff' d='M15 2h2v10h-2zM15 20h2v10h-2zM2 15h10v2H2zM20 15h10v2h-2zM6 6h2v2H6zM24 6h2v2h-2zM6 24h2v2H6zM24 24h2v2h-2zM10 9h3v3h-3zM19 9h3v3h-3zM9 20h3v3H9zM20 20h3v3h-3z'/%3E%3C/g%3E%3C/svg%3E") 16 16, auto !important;
+}
+
+/* ===== Winter-toned controls, boxes and panels =========================== */
+/* Iteratively going back over things to make sure the theme is consistent */
+
+html:root {
+  --arc-winter-ink: #102638;
+  --arc-winter-ice: #dff5ff;
+  --arc-winter-blue: #7fb9d8;
+  --arc-winter-surface: rgba(15, 39, 58, 0.88);
+  --arc-winter-edge: rgba(173, 224, 248, 0.72);
+}
+
+button,
+[role="button"],
+input,
+select,
+textarea {
+  color: var(--arc-winter-ice) !important;
+  background-color: var(--arc-winter-surface) !important;
+  border: 1px solid var(--arc-winter-edge) !important;
+  box-shadow: inset 0 0 12px rgba(139, 211, 245, 0.12), 0 0 10px rgba(100, 190, 245, 0.16) !important;
+}
+
+button:hover,
+[role="button"]:hover {
+  background-color: rgba(62, 112, 143, 0.94) !important;
+  border-color: #e8f7ff !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--arc-winter-blue) !important;
+  outline-offset: 2px !important;
+}
+
+.panel,
+.card,
+.box,
+.modal,
+.window,
+#zone-panel,
+[class*="-panel"],
+[class*="_panel"] {
+  color: var(--arc-winter-ice) !important;
+  background-color: var(--arc-winter-surface) !important;
+  border-color: var(--arc-winter-edge) !important;
+  box-shadow: inset 0 0 18px rgba(139, 211, 245, 0.08), 0 0 16px rgba(100, 190, 245, 0.14) !important;
+}
+
+[style*="color: red" i],
+[style*="color:red" i],
+[style*="color: #f00" i],
+[style*="color:#f00" i],
+[style*="color: #ff0000" i],
+[style*="color:#ff0000" i],
+[style*="color: rgb(255, 0, 0)" i],
+[style*="color:rgb(255, 0, 0)" i],
+[color="red" i],
+.text-red,
+.text-danger,
+.error,
+.danger {
+  color: #9e1b32 !important;
+}
+
+
+
+
+
+
+
