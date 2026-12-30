@@ -19,4 +19,6 @@ A collection of themes I've made for Asciilands Desktop
 
 5) "GlitchMatrix" == A cyberpunk theme inspired by The Matrix and Cyberpunk 2020, dark grey and bright green menus and buttons, many various glitchy screen effects that were fun to make. SEIZURE WARNING
 
-6) "HappyDayz" == A highly filtered theme reminiscent of the old CRT Technicolor TV I used to play on as a kid, complete with the distortion and cutoff around the edge of the screen, for that aggravatingly nostalgic feeling.
+6) "HappyDayz" == A highly filtered theme reminiscent of the old CRT Technicolor TV I used to play on as a kid, complete with the distortion and cutoff around the edge of the screen, for that aggravatingly nostalgic feeling.  
+
+7) "Dark Glass" == A cool, easy-on-the-eyes theme with a dark glassy look
