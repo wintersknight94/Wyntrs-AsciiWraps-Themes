@@ -21,4 +21,6 @@ A collection of themes I've made for Asciilands Desktop
 
 6) "HappyDayz" == A highly filtered theme reminiscent of the old CRT Technicolor TV I used to play on as a kid, complete with the distortion and cutoff around the edge of the screen, for that aggravatingly nostalgic feeling.  
 
-7) "Dark Glass" == A cool, easy-on-the-eyes theme with a dark glassy look
+7) "Dark Glass" == A cool, easy-on-the-eyes theme with a dark glassy look  
+
+8) "Mistwood" == A warm, hazy bloom effect with dark forest green panels and wooden menu buttons and cursor.
