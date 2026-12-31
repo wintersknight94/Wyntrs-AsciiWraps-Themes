@@ -1,0 +1,468 @@
+/* ============================================================================================================================= */
+/* ===== Custom Cursor and Pipe Caret ===== */
+html,
+body,
+button,
+input,
+textarea,
+select,
+a,
+[role="button"] {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M6 3L24 20L16 21L12 29L6 3Z' fill='%237b4f25' stroke='%23d7bd86' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8 7L19 18M9 11L14 16' stroke='%23b28a4e' stroke-width='1.2' stroke-linecap='round' opacity='.9'/%3E%3C/svg%3E") 6 3,
+    pointer !important;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  caret-color: #a97842 !important;
+}
+
+/* ======================================================================================================= */
+/* ==== Fonts =============================================================== */
+@font-face {
+  font-family: "MorrisRomanBlack";
+  src: url("https://asciilands.io/play/modfonts/morrisromanblack.ttf") format("truetype");
+  font-display: swap;
+}
+#game-menu *,
+#character-panel,
+#zone-panel *,
+.loading-card *,
+#minimap-panel,
+#inventory-hotbar *,
+#action-toast,
+#build-mode-dock,
+#resource-quick-panel,
+#field-guide-dock,
+#combat-status,
+#world-chat,
+#hud-root .hud-panel *,
+#hud-root .hud-panel,
+#hud-root .hud-chat-panel,
+#game-menu-toggle,
+#first-steps-coach,
+#explore-controls,
+#waypoint-editor,
+#waypoint-menu,
+#entry-server-panel,
+#entry-panel,
+#ui-action-bar,
+.loading-card,
+.wild-update,
+dialog,
+.dialog,
+.modal,
+.panel,
+.menu-panel,
+button,
+[role="button"] {
+  font-family: "MorrisRomanBlack", sans-serif !important;
+}
+
+/* ============================================================================================================================= */
+/* ========== World Effects ============================================== */
+html:root {
+  /* Bloom: bright, coloured pixels are picked out, blurred, and laid back over
+     the picture. Lava, magic and lamps glow; plain snow and sand glow less. */
+  --arc-bloom-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='2.4 0 0 0 -1.2  0 2.4 0 0 -1.2  0 0 2.4 0 -1.2  0 0 0 1 0'/%3E%3CfeColorMatrix type='matrix' values='1 -0.3 -0.3 0 0  -0.3 1 -0.3 0 0  -0.3 -0.3 1 0 0  0 0 0 1 0'/%3E%3CfeGaussianBlur stdDeviation='3' result='glow'/%3E%3CfeColorMatrix in='glow' type='matrix' values='0.8 0 0 0 0  0 0.95 0 0 0.02  0 0 1.2 0 0.08  0 0 0 1 0' result='coldglow'/%3E%3CfeBlend in='SourceGraphic' in2='coldglow' mode='screen'/%3E%3C/filter%3E%3C/svg%3E#b");
+  --arc-bloom-strong: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='2.2 0 0 0 -0.9  0 2.2 0 0 -0.9  0 0 2.2 0 -0.9  0 0 0 1 0'/%3E%3CfeColorMatrix type='matrix' values='1.1 -0.25 -0.25 0 0  -0.25 1.1 -0.25 0 0  -0.25 -0.25 1.1 0 0  0 0 0 1 0' result='hi'/%3E%3CfeGaussianBlur in='hi' stdDeviation='2' result='g1'/%3E%3CfeGaussianBlur in='hi' stdDeviation='10' result='g2'/%3E%3CfeBlend in='g1' in2='g2' mode='screen' result='glow'/%3E%3CfeColorMatrix in='glow' type='matrix' values='0.8 0 0 0 0  0 0.95 0 0 0.02  0 0 1.2 0 0.08  0 0 0 1 0' result='coldglow'/%3E%3CfeBlend in='SourceGraphic' in2='coldglow' mode='screen'/%3E%3C/filter%3E%3C/svg%3E#b");
+}
+html:root {
+  /* World glow. Pick one line for --arc-bloom:
+       var(--arc-bloom-soft)    gentle halo on bright things (default)
+       var(--arc-bloom-strong)  dreamlike, heavier on the graphics card
+       brightness(1)            off                                        */
+  --arc-bloom: var(--arc-bloom-soft);
+  /* Extra colour in the world. 1 = the game's own colours. */
+  --arc-world-saturation: 1;
+  --arc-world-contrast: 1;
+  --arc-vignette: 1;
+}
+#browserlands_canvas {
+  filter: var(--arc-bloom) saturate(var(--arc-world-saturation)) contrast(var(--arc-world-contrast)) !important;
+}
+
+/* The game blurs the world while crossing regions (if you chose Blur). Keep that. */
+html.crossfade-blur body.quick-crossing #browserlands_canvas {
+  filter: blur(6px) saturate(var(--arc-world-saturation)) !important;
+}
+
+/* The landscape behind the title screen. */
+#title-scene {
+  filter: var(--arc-bloom-strong) saturate(1.32) brightness(0.32) !important;
+}
+html body.entry-loading #title-scene {
+  filter: var(--arc-bloom) saturate(0.5) brightness(0.25) !important;
+}
+
+/* ===== A slow breath of light ===== */
+@keyframes arc-breathe {
+  0%, 100% { filter: brightness(0.8); }
+  50% { filter: brightness(1.2); }
+}
+@keyframes arc-wordmark {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 196, 96, 0.4)) drop-shadow(0 0 60px rgba(132, 100, 255, 0.55)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 196, 96, 0.55)) drop-shadow(0 0 80px rgba(132, 100, 255, 0.75)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #entry-connect.primary:not(:hover) { animation: arc-breathe 3.4s ease-in-out infinite; }
+}
+
+/* ============================================================================================================================= */
+/* ===== Various Panels =============================== */
+#game-menu,
+#character-panel,
+#zone-panel,
+#minimap-panel,
+#inventory-hotbar,
+#action-toast,
+#build-mode-dock,
+#resource-quick-panel,
+#field-guide-dock,
+#combat-status,
+#world-chat,
+#hud-root .hud-panel,
+#hud-root .hud-chat-panel,
+#game-menu-toggle,
+#first-steps-coach,
+#waypoint-editor,
+#waypoint-menu,
+#entry-server-panel,
+#ui-action-bar,
+.loading-card,
+.wild-update,
+dialog,
+.dialog,
+.modal,
+.panel,
+.menu-panel {
+  background:
+    linear-gradient(145deg, rgba(38, 53, 39, 0.88), rgba(13, 21, 15, 0.94)) padding-box,
+    linear-gradient(145deg, rgba(222, 233, 188, 0.18), rgba(136, 169, 93, 0.22), rgba(211, 180, 106, 0.12)) border-box !important;
+  border-color: rgba(188, 205, 158, 0.22) !important;
+  box-shadow:
+    0 10px 36px rgba(5, 10, 6, 0.58),
+    0 0 16px rgba(136, 169, 93, 0.20),
+    inset 0 1px 0 rgba(232, 237, 201, 0.10) !important;
+}
+
+/* ============================================================================================================================= */
+/* ========== Wooden Theme For Buttons and Such ========== */
+
+/* ===== The Big PLAY Button ===== */
+#entry-connect.primary {
+  color: #f2d98d !important;
+  background:
+    linear-gradient(90deg,
+      rgba(45, 24, 10, 0.12),
+      rgba(255, 222, 150, 0.10) 18%,
+      rgba(45, 24, 10, 0.16) 36%,
+      rgba(255, 222, 150, 0.08) 58%,
+      rgba(45, 24, 10, 0.18) 82%,
+      rgba(255, 222, 150, 0.08)),
+    repeating-linear-gradient(0deg,
+      rgba(84, 49, 20, 0.22) 0,
+      rgba(84, 49, 20, 0.22) 2px,
+      rgba(155, 105, 48, 0.10) 3px,
+      rgba(155, 105, 48, 0.10) 5px),
+    linear-gradient(180deg, #9a6840 0%, #76502f 48%, #503521 100%) !important;
+  border: 2px solid #3a2414 !important;
+  outline: 1px solid rgba(205, 161, 90, 0.70) !important;
+  outline-offset: -5px;
+  box-shadow:
+    0 7px 14px rgba(5, 8, 5, 0.48),
+    inset 0 2px 0 rgba(237, 194, 116, 0.38),
+    inset 0 -3px 0 rgba(43, 25, 13, 0.62),
+    inset 2px 0 0 rgba(255, 215, 145, 0.12),
+    inset -2px 0 0 rgba(43, 25, 13, 0.28) !important;
+  text-shadow:
+    0 2px 1px rgba(47, 27, 13, 0.95),
+    0 0 5px rgba(255, 218, 143, 0.20) !important;
+}
+#entry-connect.primary:hover {
+  filter: brightness(1.10) saturate(1.08) !important;
+  box-shadow:
+    0 9px 18px rgba(5, 8, 5, 0.58),
+    0 0 12px rgba(205, 161, 90, 0.20),
+    inset 0 2px 0 rgba(248, 209, 133, 0.48),
+    inset 0 -3px 0 rgba(43, 25, 13, 0.62) !important;
+  text-shadow:
+    0 2px 1px rgba(47, 27, 13, 0.95),
+    0 0 7px rgba(255, 218, 143, 0.28) !important;
+}
+#entry-connect.primary:active {
+  box-shadow:
+    0 3px 8px rgba(5, 8, 5, 0.55),
+    inset 0 3px 5px rgba(43, 25, 13, 0.52),
+    inset 0 -1px 0 rgba(237, 194, 116, 0.22) !important;
+}
+
+/* ===== Wooden Sliders, Switches, and Text Fields ===== */
+#game-menu input[type="range"] {
+  accent-color: #a97842 !important;
+  filter: drop-shadow(0 2px 2px rgba(20, 12, 6, 0.55)) !important;
+}
+
+#game-menu input[type="range"]::-webkit-slider-runnable-track {
+  height: 7px;
+  border: 1px solid #4b321e;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(70, 39, 18, 0.28) 0,
+      rgba(70, 39, 18, 0.28) 2px,
+      rgba(184, 126, 66, 0.12) 3px,
+      rgba(184, 126, 66, 0.12) 7px),
+    linear-gradient(180deg, #9a6840, #60401f) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(43, 25, 13, 0.72),
+    0 1px 0 rgba(232, 201, 126, 0.12);
+}
+
+#game-menu input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 22px;
+  margin-top: -8px;
+  border: 2px solid #3a2414;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(71, 40, 18, 0.24) 0,
+      rgba(71, 40, 18, 0.24) 2px,
+      rgba(190, 137, 73, 0.14) 3px,
+      rgba(190, 137, 73, 0.14) 5px),
+    linear-gradient(180deg, #a87545, #664329) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(238, 198, 121, 0.40),
+    0 2px 4px rgba(8, 10, 7, 0.55);
+}
+
+#game-menu input[type="range"]::-moz-range-track {
+  height: 7px;
+  border: 1px solid #4b321e;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #9a6840, #60401f) !important;
+  box-shadow: inset 0 1px 2px rgba(43, 25, 13, 0.72);
+}
+
+#game-menu input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 22px;
+  border: 2px solid #3a2414;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #a87545, #664329) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(238, 198, 121, 0.40),
+    0 2px 4px rgba(8, 10, 7, 0.55);
+}
+
+#game-menu input[type="checkbox"] {
+  accent-color: #9a6840 !important;
+}
+
+#game-menu input[type="checkbox"]:checked,
+#game-menu [role="switch"][aria-checked="true"] {
+  border-color: #4a301c !important;
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(55, 31, 15, 0.20) 0,
+      rgba(55, 31, 15, 0.20) 2px,
+      rgba(191, 137, 75, 0.12) 3px,
+      rgba(191, 137, 75, 0.12) 5px),
+    linear-gradient(180deg, #aa7748, #68442a) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(242, 202, 126, 0.38),
+    inset 0 -2px 3px rgba(43, 25, 13, 0.48),
+    0 0 8px rgba(205, 161, 90, 0.22) !important;
+}
+
+#game-menu input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+#game-menu select,
+#game-menu textarea,
+#character-panel input,
+#character-panel select,
+#character-panel textarea {
+  color: #d8c99a !important;
+  border: 1px solid #5b4028 !important;
+  background:
+    repeating-linear-gradient(0deg,
+      rgba(82, 49, 24, 0.14) 0,
+      rgba(82, 49, 24, 0.14) 2px,
+      rgba(172, 122, 65, 0.07) 3px,
+      rgba(172, 122, 65, 0.07) 5px),
+    linear-gradient(180deg, rgba(93, 64, 38, 0.92), rgba(65, 43, 27, 0.96)) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(24, 15, 8, 0.52),
+    inset 0 1px 0 rgba(224, 187, 112, 0.12),
+    0 1px 0 rgba(220, 194, 132, 0.08) !important;
+}
+
+#game-menu input:focus-visible,
+#game-menu select:focus-visible,
+#game-menu textarea:focus-visible,
+#character-panel input:focus-visible,
+#character-panel select:focus-visible,
+#character-panel textarea:focus-visible {
+  outline: 1px solid #d2ad67 !important;
+  outline-offset: 1px;
+  border-color: #80603b !important;
+  box-shadow:
+    0 0 0 1px rgba(210, 173, 103, 0.28),
+    0 0 14px rgba(205, 161, 90, 0.28),
+    inset 0 2px 5px rgba(24, 15, 8, 0.52) !important;
+}
+
+/* Hotbar slots, carved from dark polished wood. */
+#inventory-hotbar .hotbar-slot {
+  border: 1px solid #5b3b20 !important;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(45, 27, 13, 0.16) 0 2px,
+      rgba(193, 142, 76, 0.08) 2px 5px,
+      transparent 5px 12px),
+    linear-gradient(145deg, #704724 0%, #4a301c 52%, #322116 100%) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(28, 16, 8, 0.65),
+    inset 0 1px 0 rgba(226, 184, 112, 0.18),
+    0 2px 4px rgba(20, 12, 6, 0.55) !important;
+}
+#inventory-hotbar .hotbar-slot:hover {
+  border-color: #a97842 !important;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(45, 27, 13, 0.14) 0 2px,
+      rgba(226, 183, 109, 0.12) 2px 5px,
+      transparent 5px 12px),
+    linear-gradient(145deg, #826039 0%, #5a3c21 52%, #3b2819 100%) !important;
+  box-shadow:
+    0 0 10px rgba(211, 166, 91, 0.38),
+    inset 0 2px 5px rgba(28, 16, 8, 0.55),
+    inset 0 1px 0 rgba(244, 205, 139, 0.22) !important;
+}
+
+/* Action bar buttons like small wooden control panels. */
+#ui-action-bar button {
+  border: 1px solid #624325 !important;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(74, 44, 23, 0.14) 0 2px,
+      rgba(196, 144, 78, 0.06) 2px 6px,
+      transparent 6px 13px),
+    linear-gradient(180deg, #79532f 0%, #563920 55%, #382619 100%) !important;
+  color: #ead7b2 !important;
+  text-shadow: 0 1px 2px #24160d;
+  box-shadow:
+    inset 0 1px 0 rgba(229, 188, 120, 0.16),
+    inset 0 -2px 4px rgba(36, 21, 11, 0.45),
+    0 2px 5px rgba(20, 12, 6, 0.6) !important;
+}
+
+/* Selected character card and server, framed in carved wood. */
+.character-card {
+  border: 1px solid #80603b !important;
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(77, 48, 27, 0.12) 0 2px,
+      rgba(210, 167, 99, 0.06) 2px 5px,
+      transparent 5px 14px),
+    linear-gradient(145deg, #73512f 0%, #4d3521 58%, #342319 100%) !important;
+  box-shadow:
+    0 0 18px rgba(255, 190, 90, 0.28),
+    inset 0 2px 5px rgba(24, 15, 8, 0.48),
+    inset 0 1px 0 rgba(238, 198, 126, 0.16) !important;
+}
+
+/* ==== Woodland wood controls ============================================== */
+#game-menu button,
+#entry-panel button,
+#character-panel button,
+#ui-action-bar button,
+#build-mode-dock button,
+#zone-panel button,
+#minimap-zoom button,
+dialog button {
+  color: #ead8ac !important;
+  border: 1px solid #4b321f !important;
+  border-radius: 4px;
+  background:
+    linear-gradient(96deg,
+      transparent 0 11%, rgba(45, 27, 13, 0.13) 12%, transparent 13%,
+      transparent 31%, rgba(215, 168, 95, 0.09) 32%, transparent 33%,
+      transparent 58%, rgba(54, 33, 17, 0.12) 59%, transparent 60%,
+      transparent 82%, rgba(224, 178, 103, 0.08) 83%, transparent 84%),
+    repeating-linear-gradient(90deg,
+      rgba(56, 34, 18, 0.10) 0 2px,
+      rgba(196, 145, 79, 0.06) 2px 5px,
+      transparent 5px 14px),
+    linear-gradient(180deg, #795536 0%, #5a3d25 58%, #3b291a 100%) !important;
+  text-shadow:
+    0 1px 1px #28190d,
+    0 0 5px rgba(228, 190, 116, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(235, 198, 130, 0.22),
+    inset 0 -3px 5px rgba(39, 23, 12, 0.52),
+    0 2px 5px rgba(24, 15, 7, 0.58) !important;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease,
+    text-shadow 0.16s ease,
+    filter 0.16s ease !important;
+}
+
+#game-menu button:hover,
+#entry-panel button:hover,
+#character-panel button:hover,
+#ui-action-bar button:hover,
+#build-mode-dock button:hover,
+#zone-panel button:hover,
+#minimap-zoom button:hover,
+dialog button:hover {
+  border-color: #80603a !important;
+  background:
+    linear-gradient(96deg,
+      transparent 0 11%, rgba(45, 27, 13, 0.12) 12%, transparent 13%,
+      transparent 31%, rgba(230, 184, 111, 0.12) 32%, transparent 33%,
+      transparent 58%, rgba(54, 33, 17, 0.11) 59%, transparent 60%,
+      transparent 82%, rgba(238, 198, 127, 0.10) 83%, transparent 84%),
+    repeating-linear-gradient(90deg,
+      rgba(56, 34, 18, 0.09) 0 2px,
+      rgba(210, 159, 91, 0.08) 2px 5px,
+      transparent 5px 14px),
+    linear-gradient(180deg, #8b6540 0%, #67482b 58%, #46301d 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(187, 163, 92, 0.48),
+    0 0 12px rgba(175, 146, 73, 0.30),
+    inset 0 1px 0 rgba(248, 215, 151, 0.26),
+    inset 0 -3px 5px rgba(39, 23, 12, 0.48) !important;
+  text-shadow:
+    0 1px 1px #28190d,
+    0 0 8px rgba(232, 197, 123, 0.55) !important;
+}
+
+/* Switched-on controls glow like warm resin in the forest. */
+#game-menu button[aria-pressed="true"],
+#game-menu button[aria-checked="true"],
+#game-menu .ui-seg button[aria-checked="true"],
+#character-panel button[aria-selected="true"],
+#character-panel button[aria-pressed="true"],
+#ui-action-bar button[aria-pressed="true"],
+#entry-realm-picker button[aria-pressed="true"],
+#entry-realm-picker button[aria-checked="true"],
+#entry-realm-picker button.is-selected,
+.character-card[aria-pressed="true"],
+.character-card.is-selected,
+.hotbar-slot.is-active,
+.hotbar-slot.active,
+.hotbar-slot.selected,
+.hotbar-slot[aria-pressed="true"],
+.hotbar-slot[aria-selected="true"] {
+  border-color: #a17a43 !important;
+  box-shadow:
+    0 0 0 1px rgba(224, 187, 112, 0.68),
+    0 0 14px rgba(224, 176, 82, 0.42),
+    inset 0 0 12px rgba(244, 193, 99, 0.16),
+    inset 0 1px 0 rgba(255, 225, 160, 0.24) !important;
+}
